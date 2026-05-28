@@ -87,7 +87,8 @@ python manage.py migrate
 python manage.py createsuperuser
 ```
 
-> Enter a username, email, and password when prompted.
+> Enter a username, email, and password when prompted
+> username: unnati_17 email: unnatijadon1007@gmail.com password: jadon@123
 
 ### 6. Run the Development Server
 
