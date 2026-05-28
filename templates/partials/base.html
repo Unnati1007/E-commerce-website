@@ -327,150 +327,62 @@
             <a href="#" class="menu-title">Home</a>
           </li>
 
-          <li class="menu-category">
+          <li class="menu-category" style="position: relative;">
             <a href="#" class="menu-title">Categories</a>
 
-            <div class="dropdown-panel">
+            <ul class="dropdown-list"
+                style="
+                  position: absolute;
+                  top: 100%;
+                  left: 100%;
+                  transform: translateX(-50%);
+                  background: #fff;
+                  min-width: 100px;
+                  padding: 14px 0 10px 0;
+                  border-radius: 8px;
+                  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+                  z-index: 1000;
+                ">
 
-              <ul class="dropdown-panel-list">
+              {% for c in categories %}
+              <li class="dropdown-item"
+                  style="
+                    padding: 3px 0px;
+                    padding-top: 3px;
+                    line-height: 1.4;
+                  ">
+                <a href="{% url 'core:category-product-list' c.cid %}"
+                  style="
+                    display: block;
+                    font-size: 14px;
+                    color: #666;
+                    text-decoration: none;
+                  ">
+                  {{ c.title }}
+                </a>
+              </li>
+              {% endfor %}
+              <li style="
+                  padding: 8px 18px;
+                  margin-top: 6px;
+                  border-top: 1px solid #eee;
+                ">
+                <a href="{% url 'core:category-list' %}"
+                  style="
+                    display: block;
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: #ff6f61;
+                    text-decoration: none;
+                  ">
+                  All Categories
+                </a>
+              </li>
 
-                <li class="menu-title">
-                  <a href="#">Electronics</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Desktop</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Laptop</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Camera</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Tablet</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Headphone</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">
-                    <img src="{% static './assets/images/electronics-banner-1.jpg' %}" alt="headphone collection" width="250"
-                      height="119">
-                  </a>
-                </li>
-
-              </ul>
-
-              <ul class="dropdown-panel-list">
-
-                <li class="menu-title">
-                  <a href="#">Men's</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Formal</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Casual</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Sports</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Jacket</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Sunglasses</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">
-                    <img src="{% static './assets/images/mens-banner.jpg' %}" alt="men's fashion" width="250" height="119">
-                  </a>
-                </li>
-
-              </ul>
-
-              <ul class="dropdown-panel-list">
-
-                <li class="menu-title">
-                  <a href="#">Women's</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Formal</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Casual</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Perfume</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Cosmetics</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Bags</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">
-                    <img src="{% static './assets/images/womens-banner.jpg' %}" alt="women's fashion" width="250" height="119">
-                  </a>
-                </li>
-
-              </ul>
-
-              <ul class="dropdown-panel-list">
-
-                <li class="menu-title">
-                  <a href="#">Electronics</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Smart Watch</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Smart TV</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Keyboard</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Mouse</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">Microphone</a>
-                </li>
-
-                <li class="panel-list-item">
-                  <a href="#">
-                    <img src="{% static './assets/images/electronics-banner-2.jpg' %}" alt="mouse collection" width="250" height="119">
-                  </a>
-                </li>
-
-              </ul>
-
-            </div>
+            </ul>
           </li>
+
+
 
           <li class="menu-category">
             <a href="#" class="menu-title">Men's</a>

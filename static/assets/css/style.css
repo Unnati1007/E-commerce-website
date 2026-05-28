@@ -2303,6 +2303,7 @@ footer {
   .dropdown-list {
     position: absolute;
     top: 100%;
+    margin-top: 5px;
     left: 0;
     width: 200px;
     background: var(--white);
@@ -2592,9 +2593,6 @@ footer {
 }
 
 
-
-
-
 /**
  * responsive larger than 1400px screen
  */
@@ -2629,3 +2627,4 @@ footer {
   }
 
 }
+
