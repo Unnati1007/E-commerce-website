@@ -96,7 +96,8 @@
     </button>
 
     <div class="toast-banner">
-      <img src="{% static './assets/images/products/jewellery-1.jpg' %}" alt="Rose Gold Earrings" width="80" height="70">
+      <img src="{% static './assets/images/products/jewellery-1.jpg' %}" alt="Rose Gold Earrings" width="80"
+        height="70">
     </div>
 
     <div class="toast-detail">
@@ -285,21 +286,21 @@
             }
           </style>
           <script>
-              function toggleDropdown(event) {
-                event.stopPropagation();
-                const menu = event.currentTarget.nextElementSibling;
-                document.querySelectorAll('.dropdown-menu').forEach(m => {
-                  if (m !== menu) m.classList.remove('show');
-                });
-                menu.classList.toggle('show');
-              }
-
-              window.addEventListener('click', () => {
-                document.querySelectorAll('.dropdown-menu').forEach(menu => {
-                  menu.classList.remove('show');
-                });
+            function toggleDropdown(event) {
+              event.stopPropagation();
+              const menu = event.currentTarget.nextElementSibling;
+              document.querySelectorAll('.dropdown-menu').forEach(m => {
+                if (m !== menu) m.classList.remove('show');
               });
-            </script>
+              menu.classList.toggle('show');
+            }
+
+            window.addEventListener('click', () => {
+              document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+              });
+            });
+          </script>
 
           <button class="action-btn">
             <ion-icon name="heart-outline"></ion-icon>
@@ -317,11 +318,96 @@
 
     </div>
 
+
     <nav class="desktop-navigation-menu">
 
       <div class="container">
 
         <ul class="desktop-menu-category-list">
+
+          <!-- Browse All Categories Dropdown -->
+          <li class="menu-category" id="browseAllCatLi" style="position: relative;">
+            <button id="browseAllBtn" onclick="toggleCatDropdown(event)" style="
+              background: linear-gradient(135deg, #f34bcf, #cd4cb5);
+              color: #fff;
+              border: none;
+              padding: 7px 16px;
+              border-radius: 6px;
+              font-size: 13px;
+              font-weight: 600;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              gap: 7px;
+              font-family: inherit;
+              letter-spacing: 0.3px;
+              transition: opacity 0.2s;
+            " onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+              <span style="font-size:15px;">☰</span> Browse All Categories
+            </button>
+
+            <!-- Dropdown Box -->
+            <div id="catDropdown" style="
+              display: none;
+              position: absolute;
+              top: calc(100% + 10px);
+              left: 0;
+              width: 480px;
+              background: #fff;
+              border-radius: 14px;
+              box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+              z-index: 9999;
+              padding: 16px;
+              border: 1px solid #f0f0f0;
+            ">
+              <!-- Header strip -->
+              <div style="
+                background: linear-gradient(135deg, #e8622a 0%, #f5a623 100%);
+                border-radius: 10px;
+                padding: 12px 16px;
+                margin-bottom: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              ">
+                <div>
+                  <p style="color:#fff; margin:0; font-size:14px; font-weight:700;">🗂️ All Categories</p>
+                  <p style="color:rgba(255,255,255,0.8); margin:2px 0 0; font-size:11px;">{{ categories|length }}
+                    categories available</p>
+                </div>
+                <a href="{% url 'core:category-list' %}" style="
+                  font-size:11px; color:#fff; text-decoration:none;
+                  background:rgba(255,255,255,0.25); padding:4px 10px;
+                  border-radius:20px; font-weight:600;
+                ">View All →</a>
+              </div>
+              <!-- Category Grid -->
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                {% for c in categories %}
+                <a href="{% url 'core:category-product-list' c.cid %}" style="text-decoration:none;"
+                  onclick="document.getElementById('catDropdown').style.display='none'">
+                  <div style="
+                    display:flex; align-items:center; gap:10px;
+                    padding:9px 11px; border-radius:10px;
+                    background:#fafafa; border:1.5px solid #f0f0f0;
+                    transition:all 0.18s ease; cursor:pointer;
+                  " onmouseover="this.style.background='#fff3ed';this.style.borderColor='#e8622a';"
+                    onmouseout="this.style.background='#fafafa';this.style.borderColor='#f0f0f0';">
+                    <div
+                      style="width:44px;height:44px;border-radius:8px;overflow:hidden;flex-shrink:0;border:1.5px solid #ffe5d8;">
+                      <img src="{{ c.image.url }}" alt="{{ c.title }}"
+                        style="width:100%;height:100%;object-fit:cover;display:block;">
+                    </div>
+                    <div style="min-width:0;">
+                      <p style="margin:0 0 2px;font-size:13px;font-weight:600;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ c.title }}</p>
+                      <span style="font-size:11px;color:#e8622a;font-weight:500;">{{ c.products.count }} Product{{ c.products.count|pluralize:"s" }}</span>
+                    </div>
+                  </div>
+                </a>
+                {% endfor %}
+              </div>
+            </div>
+          </li>
 
           <li class="menu-category">
             <a href="#" class="menu-title">Home</a>
@@ -330,8 +416,7 @@
           <li class="menu-category" style="position: relative;">
             <a href="#" class="menu-title">Categories</a>
 
-            <ul class="dropdown-list"
-                style="
+            <ul class="dropdown-list" style="
                   position: absolute;
                   top: 100%;
                   left: 100%;
@@ -345,14 +430,12 @@
                 ">
 
               {% for c in categories %}
-              <li class="dropdown-item"
-                  style="
+              <li class="dropdown-item" style="
                     padding: 3px 0px;
                     padding-top: 3px;
                     line-height: 1.4;
                   ">
-                <a href="{% url 'core:category-product-list' c.cid %}"
-                  style="
+                <a href="{% url 'core:category-product-list' c.cid %}" style="
                     display: block;
                     font-size: 14px;
                     color: #666;
@@ -367,8 +450,7 @@
                   margin-top: 6px;
                   border-top: 1px solid #eee;
                 ">
-                <a href="{% url 'core:category-list' %}"
-                  style="
+                <a href="{% url 'core:category-list' %}" style="
                     display: block;
                     font-size: 14px;
                     font-weight: 600;
@@ -758,17 +840,17 @@
         </ul>
 
       </div>
-      
+
     </nav>
-    
+
 
   </header>
   {% if messages %}
-          {% for message in messages %}
-              <div class="alert alert-{{message.tags}}">
-                <strong>{{  message }}</strong>
-              </div>
-          {% endfor %}
+  {% for message in messages %}
+  <div class="alert alert-{{message.tags}}">
+    <strong>{{ message }}</strong>
+  </div>
+  {% endfor %}
   {% endif %}
   <script>
     setTimeout(() => {
@@ -778,35 +860,35 @@
     }, 3000);
   </script>
   <style>
-  .message-container {
-    position: fixed;
-    top: 80px;
-    right: 20px;
-    z-index: 9999;
-    width: auto;
-  }
+    .message-container {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      z-index: 9999;
+      width: auto;
+    }
 
-  .custom-alert {
-    border-radius: 8px;
-    padding: 12px 20px;
-    font-weight: 500;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    margin-bottom: 10px;
-  }
+    .custom-alert {
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 10px;
+    }
 
-  .alert-success {
-    background-color: #d4edda;
-    color: #155724;
-    border-left: 5px solid #28a745;
-  }
+    .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+      border-left: 5px solid #28a745;
+    }
 
-  .alert-error,
-  .alert-danger {
-    background-color: #f8d7da;
-    color: #721c24;
-    border-left: 5px solid #dc3545;
-  }
-</style>
+    .alert-error,
+    .alert-danger {
+      background-color: #f8d7da;
+      color: #721c24;
+      border-left: 5px solid #dc3545;
+    }
+  </style>
 
 
   {% block content %}
@@ -837,7 +919,7 @@
 
         <div class="footer-category-box">
           <h3 class="category-box-title">footwear :</h3>
-        
+
           <a href="#" class="footer-category-link">sport</a>
           <a href="#" class="footer-category-link">formal</a>
           <a href="#" class="footer-category-link">Boots</a>
@@ -852,7 +934,7 @@
 
         <div class="footer-category-box">
           <h3 class="category-box-title">jewellery :</h3>
-        
+
           <a href="#" class="footer-category-link">Necklace</a>
           <a href="#" class="footer-category-link">Earrings</a>
           <a href="#" class="footer-category-link">Couple rings</a>
@@ -868,7 +950,7 @@
 
         <div class="footer-category-box">
           <h3 class="category-box-title">cosmetics :</h3>
-        
+
           <a href="#" class="footer-category-link">Shampoo</a>
           <a href="#" class="footer-category-link">Bodywash</a>
           <a href="#" class="footer-category-link">Facewash</a>
@@ -924,87 +1006,87 @@
         </ul>
 
         <ul class="footer-nav-list">
-        
+
           <li class="footer-nav-item">
             <h2 class="nav-title">Products</h2>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Prices drop</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">New products</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Best sales</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Contact us</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Sitemap</a>
           </li>
-        
+
         </ul>
 
         <ul class="footer-nav-list">
-        
+
           <li class="footer-nav-item">
             <h2 class="nav-title">Our Company</h2>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Delivery</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Legal Notice</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Terms and conditions</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">About us</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Secure payment</a>
           </li>
-        
+
         </ul>
 
         <ul class="footer-nav-list">
-        
+
           <li class="footer-nav-item">
             <h2 class="nav-title">Services</h2>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Prices drop</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">New products</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Best sales</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Contact us</a>
           </li>
-        
+
           <li class="footer-nav-item">
             <a href="#" class="footer-nav-link">Sitemap</a>
           </li>
-        
+
         </ul>
 
         <ul class="footer-nav-list">
@@ -1115,6 +1197,36 @@
   -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <!-- Browse All Categories Dropdown Script -->
+  <script>
+    function toggleCatDropdown(event) {
+      event.stopPropagation();
+      var dropdown = document.getElementById('catDropdown');
+      if (dropdown.style.display === 'none' || dropdown.style.display === '') {
+        dropdown.style.display = 'block';
+      } else {
+        dropdown.style.display = 'none';
+      }
+    }
+
+    // Close when clicking outside
+    document.addEventListener('click', function (e) {
+      var li = document.getElementById('browseAllCatLi');
+      var dropdown = document.getElementById('catDropdown');
+      if (li && dropdown && !li.contains(e.target)) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        var dropdown = document.getElementById('catDropdown');
+        if (dropdown) dropdown.style.display = 'none';
+      }
+    });
+  </script>
 
 </body>
 

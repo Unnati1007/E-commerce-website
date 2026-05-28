@@ -2,7 +2,7 @@ from core.models import ProductReview, Product, Category,Vendor, CartOrder, Cart
 
 
 def default(request):
-    categories = Category.objects.all()
+    categories = Category.objects.all() #fetch all categories from db
     return {
-        'categories': categories,
+        'categories': categories,   #inject it into every template
     }
